@@ -63,6 +63,7 @@ class TicTacToeGame {
                 if (e.target.checked) {
                     this.playerIcon = e.target.value;
                     this.updateCurrentPlayerDisplay();
+                    this.checkIconConflict('player', e.target.value);
                 }
             });
         });
@@ -71,6 +72,7 @@ class TicTacToeGame {
             radio.addEventListener('change', (e) => {
                 if (e.target.checked) {
                     this.aiIcon = e.target.value;
+                    this.checkIconConflict('ai', e.target.value);
                 }
             });
         });
@@ -416,6 +418,38 @@ class TicTacToeGame {
         } else {
             document.body.classList.remove('dark-theme');
             localStorage.setItem('ticTacToeTheme', 'light');
+        }
+    }
+
+    checkIconConflict(changedPlayer, newIcon) {
+        const otherPlayer = changedPlayer === 'player' ? 'ai' : 'player';
+        const otherIcon = changedPlayer === 'player' ? this.aiIcon : this.playerIcon;
+        
+        if (newIcon === otherIcon) {
+            // Находим случайную доступную иконку для другого игрока
+            const allIcons = ['❌', '⭕', '🔥', '⭐', '💎', '🎯', '🚀', '👑', '🤖', '💀', '⚡', '🌙', '☀️', '🎭'];
+            const availableIcons = allIcons.filter(icon => icon !== newIcon);
+            const randomIcon = availableIcons[Math.floor(Math.random() * availableIcons.length)];
+            
+            // Обновляем иконку другого игрока
+            if (otherPlayer === 'player') {
+                this.playerIcon = randomIcon;
+                document.querySelector(`input[name="playerIcon"][value="${randomIcon}"]`).checked = true;
+                this.updateCurrentPlayerDisplay();
+            } else {
+                this.aiIcon = randomIcon;
+                document.querySelector(`input[name="aiIcon"][value="${randomIcon}"]`).checked = true;
+            }
+            
+            // Показываем уведомление
+            this.showMessage(`⚠️ Иконка ${otherPlayer === 'player' ? 'игрока' : 'ИИ'} автоматически изменена на ${randomIcon}`, 'info');
+            
+            // Убираем уведомление через 3 секунды
+            setTimeout(() => {
+                if (this.gameMessage.textContent.includes('автоматически изменена')) {
+                    this.showMessage('');
+                }
+            }, 3000);
         }
     }
 }

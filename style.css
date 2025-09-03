@@ -65,6 +65,13 @@ body {
     margin-bottom: 20px;
 }
 
+.theme-row {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
 .setting-group {
     margin-bottom: 20px;
 }
@@ -350,6 +357,11 @@ input[type="radio"]:checked + .icon-option {
     color: white;
 }
 
+.message.info {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: white;
+}
+
 /* Адаптивность */
 @media (max-width: 1200px) {
     .game-controls {
@@ -451,6 +463,15 @@ input[type="radio"]:checked + .icon-option {
     font-weight: 500;
     color: #2d3748;
     gap: 10px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.theme-toggle-label:hover {
+    background-color: rgba(102, 126, 234, 0.05);
 }
 
 .theme-toggle {
@@ -459,19 +480,20 @@ input[type="radio"]:checked + .icon-option {
 
 .theme-toggle-slider {
     position: relative;
-    width: 50px;
-    height: 24px;
+    width: 44px;
+    height: 22px;
     background: #e2e8f0;
-    border-radius: 12px;
+    border-radius: 11px;
     transition: all 0.3s ease;
     border: 2px solid #cbd5e0;
+    flex-shrink: 0;
 }
 
 .theme-toggle-slider::before {
     content: '';
     position: absolute;
-    top: 2px;
-    left: 2px;
+    top: 1px;
+    left: 1px;
     width: 16px;
     height: 16px;
     background: white;
@@ -486,7 +508,7 @@ input[type="radio"]:checked + .icon-option {
 }
 
 .theme-toggle:checked + .theme-toggle-slider::before {
-    transform: translateX(26px);
+    transform: translateX(22px);
     background: #f7fafc;
 }
 
@@ -546,6 +568,10 @@ body.dark-theme .theme-toggle-label {
     color: #e2e8f0;
 }
 
+body.dark-theme .theme-toggle-label:hover {
+    background-color: rgba(102, 126, 234, 0.1);
+}
+
 body.dark-theme .stat {
     background: #2d3748;
     border-color: #4a5568;
@@ -589,6 +615,11 @@ body.dark-theme .message.lose {
 
 body.dark-theme .message.draw {
     background: linear-gradient(135deg, #805ad5 0%, #6b46c1 100%);
+    color: white;
+}
+
+body.dark-theme .message.info {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
     color: white;
 }
 
