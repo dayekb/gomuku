@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крестики-Нолики Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎮 Крестики-Нолики Pro</h1>
+            <p>Настраиваемая игра с различными уровнями сложности</p>
+        </header>
+
+        <div class="game-controls">
+            <!-- Основные настройки игры -->
+            <div class="settings-panel main-settings">
+                <h3>🎮 Игровые настройки</h3>
+                
+                <div class="settings-row">
+                    <div class="setting-group compact">
+                        <label for="boardSize">Размер поля</label>
+                        <select id="boardSize">
+                            <option value="3">3×3</option>
+                            <option value="5" selected>5×5</option>
+                            <option value="7">7×7</option>
+                            <option value="9">9×9</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group compact">
+                        <label for="winCondition">Победа</label>
+                        <select id="winCondition">
+                            <option value="3">3 в ряд</option>
+                            <option value="4" selected>4 в ряд</option>
+                            <option value="5">5 в ряд</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group compact">
+                        <label for="difficulty">Сложность</label>
+                        <select id="difficulty">
+                            <option value="easy">🟢 Легкий</option>
+                            <option value="medium" selected>🟡 Средний</option>
+                            <option value="hard">🔴 Сложный</option>
+                            <option value="expert">⚫ Эксперт</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-row">
+                    <div class="setting-group compact">
+                        <label for="firstMove">Первый ход</label>
+                        <select id="firstMove">
+                            <option value="player" selected>👤 Игрок</option>
+                            <option value="ai">🤖 ИИ</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group compact">
+                        <label class="theme-toggle-label">
+                            <input type="checkbox" id="darkThemeToggle" class="theme-toggle">
+                            <span class="theme-toggle-slider"></span>
+                            🌙 Темная тема
+                        </label>
+                    </div>
+                </div>
+
+                <button id="newGameBtn" class="btn btn-primary">🎮 Новая игра</button>
+            </div>
+
+            <!-- Настройки иконок -->
+            <div class="settings-panel icon-settings">
+                <h3>🎨 Иконки</h3>
+                
+                <div class="icon-selection">
+                    <div class="icon-group">
+                        <label for="playerIcon">Ваша иконка</label>
+                        <div class="icon-grid">
+                            <input type="radio" id="player-❌" name="playerIcon" value="❌">
+                            <label for="player-❌" class="icon-option">❌</label>
+                            
+                            <input type="radio" id="player-⭕" name="playerIcon" value="⭕" checked>
+                            <label for="player-⭕" class="icon-option">⭕</label>
+                            
+                            <input type="radio" id="player-🔥" name="playerIcon" value="🔥">
+                            <label for="player-🔥" class="icon-option">🔥</label>
+                            
+                            <input type="radio" id="player-⭐" name="playerIcon" value="⭐">
+                            <label for="player-⭐" class="icon-option">⭐</label>
+                            
+                            <input type="radio" id="player-💎" name="playerIcon" value="💎">
+                            <label for="player-💎" class="icon-option">💎</label>
+                            
+                            <input type="radio" id="player-🎯" name="playerIcon" value="🎯">
+                            <label for="player-🎯" class="icon-option">🎯</label>
+                            
+                            <input type="radio" id="player-🚀" name="playerIcon" value="🚀">
+                            <label for="player-🚀" class="icon-option">🚀</label>
+                            
+                            <input type="radio" id="player-👑" name="playerIcon" value="👑">
+                            <label for="player-👑" class="icon-option">👑</label>
+                        </div>
+                    </div>
+
+                    <div class="icon-group">
+                        <label for="aiIcon">Иконка ИИ</label>
+                        <div class="icon-grid">
+                            <input type="radio" id="ai-❌" name="aiIcon" value="❌" checked>
+                            <label for="ai-❌" class="icon-option">❌</label>
+                            
+                            <input type="radio" id="ai-⭕" name="aiIcon" value="⭕">
+                            <label for="ai-⭕" class="icon-option">⭕</label>
+                            
+                            <input type="radio" id="ai-🤖" name="aiIcon" value="🤖">
+                            <label for="ai-🤖" class="icon-option">🤖</label>
+                            
+                            <input type="radio" id="ai-💀" name="aiIcon" value="💀">
+                            <label for="ai-💀" class="icon-option">💀</label>
+                            
+                            <input type="radio" id="ai-⚡" name="aiIcon" value="⚡">
+                            <label for="ai-⚡" class="icon-option">⚡</label>
+                            
+                            <input type="radio" id="ai-🌙" name="aiIcon" value="🌙">
+                            <label for="ai-🌙" class="icon-option">🌙</label>
+                            
+                            <input type="radio" id="ai-☀️" name="aiIcon" value="☀️">
+                            <label for="ai-☀️" class="icon-option">☀️</label>
+                            
+                            <input type="radio" id="ai-🎭" name="aiIcon" value="🎭">
+                            <label for="ai-🎭" class="icon-option">🎭</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-info">
+                <div class="current-player">
+                    <span id="currentPlayerText">Ваш ход</span>
+                    <span id="currentPlayerIcon">⭕</span>
+                </div>
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Победы:</span>
+                        <span id="wins">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Поражения:</span>
+                        <span id="losses">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Ничьи:</span>
+                        <span id="draws">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-board-container">
+            <div id="gameBoard" class="game-board"></div>
+        </div>
+
+        <div class="game-messages">
+            <div id="gameMessage" class="message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
